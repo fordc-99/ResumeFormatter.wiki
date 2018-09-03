@@ -13,6 +13,7 @@
   - a button underneath to append more modules
 - div for leadership info, with one input module displayed
   - a button underneath to append more modules
+- a button to submit the form
 
 ## templates/result.html
 - name displayed with `<h1>` tag
@@ -21,48 +22,17 @@
 
 ## static/main.js
 - global variables:
-  - `qLabels`: a list of labels for all the questions
-  - `qIDs`: a list of names/ids for all the questions
-    - personal questions
-      - `personal_firstname`
-      - `personal_lastname`
-      - `personal_email`
-      - `personal_address1`
-      - `personal_address2`
-      - `personal_city`
-      - `personal_state`
-      - `personal_zip` 
-      - `personal_country`
-    - education questions
-      - `edu_name`
-      - `edu_level`
-      - `edu_city`
-      - `edu_state`
-      - `edu_grad_date`
-    - experience questions
-      - `job_title`
-      - `job_company`
-      - `job_location`
-      - `job_start_date`
-      - `job_end_date`
-      - `job_description`
-    - leadership questions
-      - `leadership_activity`
-      - `leadership_title`
-      - `leadership_location`
-      - `leadership_start_date`
-      - `leadership_end_date`
-      - `leadership_description`
-- standard parameters:
-  - `section`: a string representing the div id the content will go into
-  - `qLabel`: a string representing the label text for each question
-  - `qID`: a string representing the name and id of the question
-  - `required`: a boolean representing whether or not the question is required
-- `addTextQuestion(standard)` a function that adds a text field question
-- `addEmailQuestion(standard)` a function that adds an email field question
-- `addPhoneQuestion(standard)` a function that adds a phone number field question
-- `addListQuestion(standard, options)` a function that adds a list field question, using a list of `options`
-- `addDateQuestion(standard)` a function that adds a date field question
-- `addLongQuestion(standard)` a function that adds a long text box 
+  - `personal`: an object containing the name of the div it belongs to, a list `id_tags` of the ids the questions will have, a list `labels` of the labels for the questions, a list `qTypes` of the type of questions it will have, a list `list_info` for any list information, and an int `count` to count how many times a module has been used.
+  - `education`: an object containing the name of the div it belongs to, a list `id_tags` of the ids the questions will have, a list `labels` of the labels for the questions, a list `qTypes` of the type of questions it will have, a list `list_info` for any list information, and an int `count` to count how many times a module has been used.
+  - `experience`: an object containing the name of the div it belongs to, a list `id_tags` of the ids the questions will have, a list `labels` of the labels for the questions, a list `qTypes` of the type of questions it will have, and an int `count` to count how many times a module has been used.
+  - `personal`: an object containing the name of the div it belongs to, a list `id_tags` of the ids the questions will have, a list `labels` of the labels for the questions, a list `qTypes` of the type of questions it will have, and an int `count` to count how many times a module has been used.
+
+- `createTitle(section, qLabel)` given a div id `section` and the label `qLabel` of the question, create a title for the question.
+- `makeBreak(section)` given a div id `section`, create two line breaks.
+- `addQuestion(section, qLabel, qID, qiType)` given a div id `section`, a question label `qLabel`, the id of the question `qID`, and the type of question `qiType`, create the question with appropriate input type and attributes.
+- `getAttributes(qType)` given a question type `qType`, return a dictionary with the proper attribute names and values.
+- `addListQuestion(section, qLabel, qID, options)` given the standard parameters and a list of the `options`, create a dropdown menu question.
+- `addSection(section)` given the section object, add the proper questions
+
 - `fillForm()` to fill the form with test data (used to test code)
 - `fill(id, val)` to change the value of an input field via `id` using `val`.
